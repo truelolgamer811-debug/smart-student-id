@@ -3,11 +3,24 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101827">
-  <title>Smart Student ID</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14243b">
+
+  <title>Student Services | Digital ID</title>
 
   <style>
+    :root {
+      --navy: #14243b;
+      --blue: #28558a;
+      --ink: #202d40;
+      --muted: #6d7b8e;
+      --line: #e4e9f0;
+      --surface: #ffffff;
+      --background: #f3f6fa;
+      --soft-blue: #edf3fa;
+      --radius: 16px;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,214 +28,479 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #eef2f7;
-      color: #172033;
-      padding: 22px 14px;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: var(--background);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: white;
+      padding: 15px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1040px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .crest {
+      width: 42px;
+      height: 42px;
+      border: 1px solid #71829b;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .5px;
+    }
+
+    .brand-sub {
+      color: #bdc9d9;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+    }
+
+    .status {
+      font-size: 11px;
+      color: #d8e7f7;
+      border: 1px solid #60748e;
+      padding: 5px 10px;
+      border-radius: 30px;
+    }
+
+    .nav {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1040px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      white-space: nowrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav a:first-child {
+      color: var(--blue);
+      font-weight: 700;
     }
 
     .container {
-      max-width: 440px;
-      margin: auto;
+      max-width: 900px;
+      margin: 34px auto;
+      padding: 0 18px;
     }
 
-    .header {
-      background: #101827;
-      color: white;
-      padding: 25px;
-      border-radius: 20px 20px 0 0;
+    .page-heading {
+      margin-bottom: 22px;
     }
 
-    .tag {
-      color: #a8c7ff;
-      font-size: 12px;
-      letter-spacing: 2px;
-      font-weight: bold;
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-size: 11px;
+      font-weight: 700;
     }
 
-    .header h1 {
-      margin-top: 12px;
-      font-size: 25px;
+    h1 {
+      color: var(--navy);
+      font-size: clamp(25px, 5vw, 34px);
+      margin-top: 5px;
+      letter-spacing: -.7px;
     }
 
-    .header p {
-      margin-top: 7px;
-      color: #c5ccda;
-      font-size: 13px;
+    .intro {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
     }
 
     .profile {
-      background: white;
-      padding: 24px;
-      text-align: center;
-      border-bottom: 1px solid #e5e9f0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 25px;
     }
 
     .avatar {
       width: 76px;
       height: 76px;
-      background: #dce8ff;
-      color: #244c91;
-      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--soft-blue);
+      color: var(--blue);
+      border-radius: 14px;
       display: grid;
       place-items: center;
       font-size: 25px;
-      font-weight: bold;
-      margin: auto auto 12px;
+      font-weight: 700;
     }
 
     .profile h2 {
+      color: var(--navy);
       font-size: 22px;
     }
 
-    .profile p {
-      color: #687386;
-      font-size: 14px;
-      margin-top: 6px;
+    .profile-meta {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
     }
 
-    .content {
-      background: white;
-      padding: 20px;
-      border-radius: 0 0 20px 20px;
+    .profile-id {
+      display: inline-block;
+      background: var(--soft-blue);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 5px;
+      margin-top: 9px;
     }
 
-    .section {
-      margin-bottom: 22px;
+    .card-heading {
+      padding: 17px 21px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 11px;
     }
 
-    .section h3 {
-      font-size: 14px;
-      margin-bottom: 12px;
-      color: #536078;
+    .symbol {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--soft-blue);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    .card-heading h3 {
+      color: var(--navy);
+      font-size: 15px;
+    }
+
+    .card-heading p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-body {
+      padding: 20px 21px;
+    }
+
+    .details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 19px 24px;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: .8px;
+      margin-bottom: 4px;
     }
 
-    .info {
-      background: #f5f7fb;
-      padding: 13px;
-      border-radius: 12px;
-      margin-bottom: 9px;
+    .detail-value {
+      color: var(--ink);
       font-size: 14px;
+      font-weight: 600;
     }
 
-    .info span {
-      color: #748096;
+    .notice {
+      background: #f5f8fc;
+      border: 1px solid #dfe8f2;
+      border-radius: 11px;
+      padding: 15px;
+      color: #42546b;
+      font-size: 13px;
+    }
+
+    .notice strong {
       display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .support-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .support-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .support-item h4 {
+      color: var(--navy);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .support-item p {
+      color: var(--muted);
       font-size: 12px;
-      margin-bottom: 5px;
     }
 
-    .alert {
-      background: #fff4e8;
-      border: 1px solid #ffdfb7;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 14px;
-      line-height: 1.5;
+    .action {
+      display: inline-block;
+      margin-top: 13px;
+      background: var(--soft-blue);
+      color: var(--blue);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
-    .button {
-      display: block;
-      text-decoration: none;
-      text-align: center;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: bold;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    .primary {
-      background: #2457b2;
-      color: white;
-    }
-
-    .secondary {
-      background: #eaf0fb;
-      color: #2457b2;
+    .action.disabled {
+      color: #7c8797;
+      background: #f0f2f5;
+      cursor: not-allowed;
     }
 
     .footer {
       text-align: center;
-      color: #8993a5;
+      padding: 23px 10px 35px;
+      color: #8792a1;
       font-size: 11px;
-      margin-top: 20px;
-      line-height: 1.6;
+      line-height: 1.8;
+    }
+
+    .footer strong {
+      color: #52647b;
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        margin-top: 25px;
+      }
+
+      .profile {
+        padding: 19px;
+        gap: 14px;
+      }
+
+      .avatar {
+        width: 62px;
+        height: 62px;
+        font-size: 21px;
+      }
+
+      .profile h2 {
+        font-size: 19px;
+      }
+
+      .details,
+      .support-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card-body {
+        padding: 17px;
+      }
     }
   </style>
 </head>
 
 <body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="crest">✦</div>
+        <div>
+          <div class="brand-name">STUDENT SERVICES</div>
+          <div class="brand-sub">DIGITAL IDENTITY SYSTEM</div>
+        </div>
+      </div>
+      <div class="status">PROTOTYPE</div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#profile">Student Profile</a>
+      <a href="#details">Information</a>
+      <a href="#assistance">Student Assistance</a>
+      <a href="#recovery">Lost Property</a>
+    </div>
+  </nav>
+
   <main class="container">
 
-    <header class="header">
-      <div class="tag">SMART STUDENT ID</div>
-      <h1>Student Information</h1>
-      <p>Important information in one place.</p>
-    </header>
-
-    <section class="profile">
-      <div class="avatar">AS</div>
-      <h2>Alex Sharma</h2>
-      <p>Student ID: DEMO-001</p>
+    <section class="page-heading">
+      <div class="eyebrow">Student identification</div>
+      <h1>Student Profile</h1>
+      <p class="intro">
+        Official-style digital student information and assistance portal.
+      </p>
     </section>
 
-    <section class="content">
-
-      <div class="section">
-        <h3>Student Details</h3>
-        <div class="info">
-          <span>School</span>
-          Example Public School
-        </div>
-        <div class="info">
-          <span>Class</span>
-          Class 9 - Section A
-        </div>
-        <div class="info">
-          <span>Blood Group</span>
-          O+ (Demo information)
+    <section class="card" id="profile">
+      <div class="profile">
+        <div class="avatar">AS</div>
+        <div>
+          <h2>Alex Sharma</h2>
+          <p class="profile-meta">Example Public School</p>
+          <p class="profile-meta">Class 9 · Section A</p>
+          <div class="profile-id">STUDENT ID · DEMO-001</div>
         </div>
       </div>
-
-      <div class="section">
-        <h3>Medical Information</h3>
-        <div class="alert">
-          <strong>Medical note:</strong><br>
-          Demo information only. No real medical details are stored here.
-        </div>
-      </div>
-
-      <div class="section">
-        <h3>Emergency Contact</h3>
-        <div class="info">
-          <span>Parent / Guardian</span>
-          Demo Contact
-        </div>
-        <a class="button primary" href="tel:+910000000000">
-          Emergency Contact (Demo)
-        </a>
-      </div>
-
-      <div class="section">
-        <h3>Lost ID or Bag?</h3>
-        <div class="info">
-          Found this ID or bag? Please contact the school.
-        </div>
-        <a class="button secondary"
-           href="mailto:demo@example.com">
-          Contact (Demo)
-        </a>
-      </div>
-
-      <div class="footer">
-        SMART STUDENT ID · PROTOTYPE 1<br>
-        This is a demonstration page. Information is fictional.
-      </div>
-
     </section>
+
+    <section class="card" id="details">
+      <div class="card-heading">
+        <div class="symbol">▤</div>
+        <div>
+          <h3>Student Information</h3>
+          <p>Basic identification details</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="details">
+          <div>
+            <div class="detail-label">Full name</div>
+            <div class="detail-value">Alex Sharma</div>
+          </div>
+          <div>
+            <div class="detail-label">Student number</div>
+            <div class="detail-value">DEMO-001</div>
+          </div>
+          <div>
+            <div class="detail-label">Class and section</div>
+            <div class="detail-value">9 - A</div>
+          </div>
+          <div>
+            <div class="detail-label">Institution</div>
+            <div class="detail-value">Example Public School</div>
+          </div>
+          <div>
+            <div class="detail-label">Blood group</div>
+            <div class="detail-value">O+ (Demo only)</div>
+          </div>
+          <div>
+            <div class="detail-label">Profile status</div>
+            <div class="detail-value">Demonstration profile</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="assistance">
+      <div class="card-heading">
+        <div class="symbol">✚</div>
+        <div>
+          <h3>Health & Student Assistance</h3>
+          <p>Information relevant to student support</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="notice">
+          <strong>Medical information</strong>
+          Demonstration profile only. No verified medical information
+          or real emergency contacts have been configured.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-heading">
+        <div class="symbol">☎</div>
+        <div>
+          <h3>Emergency Support</h3>
+          <p>Parent, guardian and institutional assistance</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="support-grid">
+          <div class="support-item">
+            <h4>Parent / Guardian</h4>
+            <p>Contact information has not yet been configured.</p>
+            <span class="action disabled">Not configured</span>
+          </div>
+
+          <div class="support-item">
+            <h4>School Office</h4>
+            <p>Institutional contact information has not yet been configured.</p>
+            <span class="action disabled">Not configured</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="recovery">
+      <div class="card-heading">
+        <div class="symbol">⌕</div>
+        <div>
+          <h3>Lost Property & Recovery</h3>
+          <p>For the return of misplaced student belongings</p>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="notice">
+          <strong>Have you found this student ID or a belonging?</strong>
+          Please contact the school office through its verified
+          official contact channel.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <strong>STUDENT SERVICES · DIGITAL IDENTITY SYSTEM</strong><br>
+      Prototype 1.0 · Demonstration environment<br>
+      This platform is not an official school service or emergency service.
+    </footer>
+
   </main>
+
 </body>
 </html>
+
+

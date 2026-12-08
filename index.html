@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Smart Student ID</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #eef2f7;
+      color: #172033;
+      padding: 22px 14px;
+    }
+
+    .container {
+      max-width: 440px;
+      margin: auto;
+    }
+
+    .header {
+      background: #101827;
+      color: white;
+      padding: 25px;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .tag {
+      color: #a8c7ff;
+      font-size: 12px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .header h1 {
+      margin-top: 12px;
+      font-size: 25px;
+    }
+
+    .header p {
+      margin-top: 7px;
+      color: #c5ccda;
+      font-size: 13px;
+    }
+
+    .profile {
+      background: white;
+      padding: 24px;
+      text-align: center;
+      border-bottom: 1px solid #e5e9f0;
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      background: #dce8ff;
+      color: #244c91;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: bold;
+      margin: auto auto 12px;
+    }
+
+    .profile h2 {
+      font-size: 22px;
+    }
+
+    .profile p {
+      color: #687386;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+
+    .content {
+      background: white;
+      padding: 20px;
+      border-radius: 0 0 20px 20px;
+    }
+
+    .section {
+      margin-bottom: 22px;
+    }
+
+    .section h3 {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #536078;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info {
+      background: #f5f7fb;
+      padding: 13px;
+      border-radius: 12px;
+      margin-bottom: 9px;
+      font-size: 14px;
+    }
+
+    .info span {
+      color: #748096;
+      display: block;
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .alert {
+      background: #fff4e8;
+      border: 1px solid #ffdfb7;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .button {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .primary {
+      background: #2457b2;
+      color: white;
+    }
+
+    .secondary {
+      background: #eaf0fb;
+      color: #2457b2;
+    }
+
+    .footer {
+      text-align: center;
+      color: #8993a5;
+      font-size: 11px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header class="header">
+      <div class="tag">SMART STUDENT ID</div>
+      <h1>Student Information</h1>
+      <p>Important information in one place.</p>
+    </header>
+
+    <section class="profile">
+      <div class="avatar">AS</div>
+      <h2>Alex Sharma</h2>
+      <p>Student ID: DEMO-001</p>
+    </section>
+
+    <section class="content">
+
+      <div class="section">
+        <h3>Student Details</h3>
+        <div class="info">
+          <span>School</span>
+          Example Public School
+        </div>
+        <div class="info">
+          <span>Class</span>
+          Class 9 - Section A
+        </div>
+        <div class="info">
+          <span>Blood Group</span>
+          O+ (Demo information)
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Medical Information</h3>
+        <div class="alert">
+          <strong>Medical note:</strong><br>
+          Demo information only. No real medical details are stored here.
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Emergency Contact</h3>
+        <div class="info">
+          <span>Parent / Guardian</span>
+          Demo Contact
+        </div>
+        <a class="button primary" href="tel:+910000000000">
+          Emergency Contact (Demo)
+        </a>
+      </div>
+
+      <div class="section">
+        <h3>Lost ID or Bag?</h3>
+        <div class="info">
+          Found this ID or bag? Please contact the school.
+        </div>
+        <a class="button secondary"
+           href="mailto:demo@example.com">
+          Contact (Demo)
+        </a>
+      </div>
+
+      <div class="footer">
+        SMART STUDENT ID · PROTOTYPE 1<br>
+        This is a demonstration page. Information is fictional.
+      </div>
+
+    </section>
+  </main>
+</body>
+</html>

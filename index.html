@@ -499,6 +499,51 @@
     </footer>
 
   </main>
+  
+<script>
+  // STUDENT DATA
+  // Change these values to update the demo profile.
+
+  const student = {
+    name: "Alex Sharma",
+    studentId: "DEMO-001",
+    school: "Example Public School",
+    className: "9",
+    section: "A",
+    bloodGroup: "O+"
+  };
+
+  // UPDATE PROFILE
+  document.querySelector(".profile h2").textContent =
+    student.name;
+
+  document.querySelector(".profile-meta").textContent =
+    student.school;
+
+  document.querySelector(".profile-id").textContent =
+    "STUDENT ID · " + student.studentId;
+
+  const information = document.querySelectorAll(
+    "#details .detail-value"
+  );
+
+  information[0].textContent = student.name;
+  information[1].textContent = student.studentId;
+  information[2].textContent =
+    student.className + " - " + student.section;
+  information[3].textContent = student.school;
+  information[4].textContent = student.bloodGroup;
+
+  document.querySelector(".avatar").textContent =
+    student.name.split(" ")
+      .map(part => part[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase();
+</script>
+</body>
+</html>
+
 
 </body>
 </html>

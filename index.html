@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,7 @@
 <meta name="theme-color" content="#14243b">
 <title>Smart Student ID | The Green Acres Academy</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{
   --navy:#14243b;--blue:#365b8b;--blue-light:#edf2f8;--bg:#f3f5f8;
@@ -65,31 +67,40 @@ main{max-width:1050px;margin:35px auto;padding:0 20px;min-height:55vh}
 .notice{background:#f1f5fa;border-left:3px solid #52749e;padding:13px;border-radius:4px;font-size:12px;color:#52647a;margin-top:20px}
 .attendance-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:8px 0 17px}
 .attendance-toolbar p{font-size:12px;color:var(--muted)}
-.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 24px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0 24px}
 .summary-card{border:1px solid var(--border);border-radius:10px;padding:16px;background:#fff}
 .summary-card .summary-number{font-size:25px;font-weight:700;line-height:1.25}
 .summary-card .summary-label{font-size:11px;color:var(--muted);margin-top:5px}
 .summary-card.present .summary-number{color:var(--green)}
-.summary-card.absent .summary-number{color:var(--red)}
-.summary-card.late .summary-number{color:var(--amber)}
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
-.attendance-table{width:100%;border-collapse:collapse;min-width:470px}
+.attendance-table{width:100%;border-collapse:collapse;min-width:400px}
 .attendance-table th,.attendance-table td{text-align:left;padding:13px 15px;border-bottom:1px solid #edf0f4;font-size:12px}
 .attendance-table th{background:#f7f9fc;color:#68788e;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
 .attendance-table tr:last-child td{border-bottom:0}
 .status-badge{display:inline-block;padding:4px 9px;border-radius:20px;font-size:10px;font-weight:bold;text-transform:capitalize}
 .status-present{background:var(--green-bg);color:var(--green)}
-.status-absent{background:var(--red-bg);color:var(--red)}
-.status-late{background:var(--amber-bg);color:var(--amber)}
 .status-other{background:#edf2f8;color:#52647a}
 .empty-state{padding:22px;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:13px;text-align:center}
 .loading-state{padding:18px;color:var(--muted);font-size:13px}
 .panel-heading-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* NFC attendance screen */
+.nfc-card{max-width:520px;margin:55px auto;background:#fff;border:1px solid var(--border);border-radius:15px;padding:32px;box-shadow:var(--shadow);text-align:center}
+.nfc-symbol{width:76px;height:76px;border-radius:50%;background:var(--blue-light);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 20px}
+.nfc-card h2{font-size:23px;margin-bottom:8px}
+.nfc-description{font-size:13px;color:var(--muted);margin-bottom:22px}
+.nfc-result{padding:16px;border-radius:9px;background:#f5f7fa;font-size:13px;text-align:left;overflow-wrap:anywhere}
+.nfc-result.success{background:var(--green-bg);color:var(--green)}
+.nfc-result.error{background:var(--red-bg);color:var(--red)}
+.nfc-result strong{display:block;font-size:17px;margin-bottom:5px}
+.nfc-details{margin-top:12px;font-size:12px;line-height:1.8}
+.nfc-button{margin-top:20px}
 footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
 @media(max-width:700px){.summary-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.services{grid-template-columns:1fr}.profile{align-items:flex-start}nav{gap:15px}.login-card{margin:25px auto;padding:24px}.panel{padding:19px}main{margin:24px auto}}
+@media(max-width:650px){.services{grid-template-columns:1fr}.profile{align-items:flex-start}nav{gap:15px}.login-card,.nfc-card{margin:25px auto;padding:24px}.panel{padding:19px}main{margin:24px auto}}
 </style>
 </head>
+
 <body>
 <header>
   <div class="header-label">STUDENT SERVICES / DIGITAL IDENTITY SYSTEM</div>
@@ -105,6 +116,23 @@ footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
 </nav>
 
 <main>
+
+<!-- NFC CARD ATTENDANCE SCREEN -->
+<section id="nfcSection" class="nfc-card hidden">
+  <div class="nfc-symbol">▦</div>
+  <div class="login-label">THE GREEN ACRES ACADEMY</div>
+  <h2>NFC Attendance</h2>
+  <p class="nfc-description">Your card is being verified. Please wait.</p>
+  <div id="nfcResult" class="nfc-result" role="status" aria-live="polite">
+    <strong>Verifying card...</strong>
+    Please keep this page open.
+  </div>
+  <button id="portalButton" class="primary-button nfc-button hidden" onclick="goToPortal()">
+    Open Student Portal
+  </button>
+</section>
+
+<!-- STUDENT LOGIN -->
 <section id="loginSection" class="login-card">
   <div class="login-label">STUDENT PORTAL</div>
   <h2>Welcome back</h2>
@@ -123,6 +151,7 @@ footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
   </form>
 </section>
 
+<!-- DASHBOARD -->
 <section class="dashboard hidden" id="dashboard">
   <div class="eyebrow">STUDENT DASHBOARD</div>
   <div class="profile">
@@ -153,7 +182,7 @@ footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
     </button>
     <button class="service" onclick="openPanel('school')">
       <div class="service-icon">⌂</div><h3>School Information</h3>
-      <p>Institution and student details.</p><span class="arrow">Open →</span>
+      <p>Institution and student academic information.</p><span class="arrow">Open →</span>
     </button>
   </div>
 </section>
@@ -183,7 +212,7 @@ footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
   <div id="attendanceContent">
     <div class="loading-state">Attendance will appear after your profile loads.</div>
   </div>
-  <div class="notice">Attendance shown here comes from the demonstration database. NFC classroom registration is a separate demonstration step and is not automatically triggered by opening this page.</div>
+  <div class="notice">New NFC attendance entries are registered as Present for Period 1. Existing historical records remain unchanged.</div>
 </section>
 
 <section class="panel" id="lost">
@@ -200,44 +229,147 @@ footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
   <p class="panel-intro">Institution and student academic information.</p>
   <div id="schoolInfo"></div>
 </section>
+
 </main>
 
 <footer>
-  SMART STUDENT ID · PROTOTYPE 3.1<br>
+  SMART STUDENT ID · PROTOTYPE 3.2<br>
   Demonstration environment · Not an official school or emergency service
 </footer>
 
 <script>
 // SUPABASE CONFIGURATION
-// Keep your existing Project URL and Publishable Key.
-// Never put a secret/service-role key in browser code.
 const SUPABASE_URL = "https://efyaraixelqgczwtmxze.supabase.co";
+
+// Replace this with your EXISTING Supabase publishable key.
+// Never use a service-role or secret key in this file.
 const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_EXISTING_PUBLISHABLE_KEY_HERE";
 
 if (!window.supabase) {
-  document.getElementById("loginMessage").textContent = "The authentication library could not load. Check your internet connection and reload.";
+  document.getElementById("loginMessage").textContent =
+    "The authentication library could not load. Check your internet connection and reload.";
   document.getElementById("loginMessage").className = "message error";
   throw new Error("Supabase library did not load.");
 }
+
 if (SUPABASE_PUBLISHABLE_KEY === "sb_publishable_aD4yK7kbwSmWlFOHlAlu0w_5N9cQ0xH") {
-  document.getElementById("loginMessage").textContent = "Setup needed: add your existing Supabase publishable key in the configuration section of index.html.";
+  document.getElementById("loginMessage").textContent =
+    "Setup needed: add your existing Supabase publishable key in the configuration section.";
   document.getElementById("loginMessage").className = "message error";
 }
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 let currentStudent = null;
 let attendanceCache = [];
 
+// NFC TOKEN HANDLING
+const urlParams = new URLSearchParams(window.location.search);
+const nfcToken = urlParams.get("card");
+
+// Remove token from visible browser address/history after reading it.
+if (nfcToken) {
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
+
+function showNfcResult(type, title, message, details = "") {
+  const result = document.getElementById("nfcResult");
+  result.className = "nfc-result " + type;
+  result.replaceChildren();
+
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  const description = document.createElement("div");
+  description.textContent = message;
+  result.append(heading, description);
+
+  if (details) {
+    const extra = document.createElement("div");
+    extra.className = "nfc-details";
+    extra.textContent = details;
+    result.appendChild(extra);
+  }
+}
+
+async function registerNfcAttendance(token) {
+  const nfcSection = document.getElementById("nfcSection");
+  nfcSection.classList.remove("hidden");
+  document.getElementById("loginSection").classList.add("hidden");
+  document.getElementById("dashboard").classList.add("hidden");
+
+  if (typeof token !== "string" || token.length < 20 || token.length > 200) {
+    showNfcResult("error", "Invalid card link", "This NFC link does not contain a valid card token.");
+    document.getElementById("portalButton").classList.remove("hidden");
+    return;
+  }
+
+  showNfcResult("", "Verifying card...", "Please wait while the attendance system checks your card.");
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/functions/v1/register-attendance",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": "Bearer " + SUPABASE_PUBLISHABLE_KEY
+        },
+        body: JSON.stringify({ token })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || "The card could not be verified.");
+    }
+
+    const message = result.message === "Attendance already recorded"
+      ? "Attendance was already recorded for this period."
+      : "Your attendance has been registered successfully.";
+
+    showNfcResult(
+      "success",
+      "✓ PRESENT",
+      message,
+      "Status: Present\nPeriod: " + (result.period || "Period 1") +
+      "\nDate: " + (result.date || "Today")
+    );
+
+  } catch (error) {
+    showNfcResult(
+      "error",
+      "Attendance not registered",
+      error.message || "Something went wrong. Please contact the school administrator."
+    );
+  } finally {
+    document.getElementById("portalButton").classList.remove("hidden");
+  }
+}
+
+function goToPortal() {
+  document.getElementById("nfcSection").classList.add("hidden");
+  document.getElementById("loginSection").classList.remove("hidden");
+  initialisePortal();
+}
+
+// GENERAL PORTAL FUNCTIONS
 function showMessage(message, type = "error") {
   const box = document.getElementById("loginMessage");
   box.textContent = message;
   box.className = "message " + type;
 }
+
 function clearMessage() {
   const box = document.getElementById("loginMessage");
   box.textContent = "";
   box.className = "message";
 }
+
 function addInfo(containerId, label, value) {
   const container = document.getElementById(containerId);
   const row = document.createElement("div");
@@ -247,16 +379,19 @@ function addInfo(containerId, label, value) {
   heading.textContent = label;
   const content = document.createElement("span");
   content.className = "info-value";
-  content.textContent = value === null || value === undefined || value === "" ? "Not available" : String(value);
+  content.textContent = value === null || value === undefined || value === ""
+    ? "Not available" : String(value);
   row.append(heading, content);
   container.appendChild(row);
 }
+
 function setLoginVisible(visible) {
   document.getElementById("loginSection").classList.toggle("hidden", !visible);
   document.getElementById("mainNav").classList.toggle("hidden", visible);
   document.getElementById("dashboard").classList.add("hidden");
   document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
 }
+
 function openPanel(panelId) {
   if (!currentStudent) return;
   document.getElementById("dashboard").classList.add("hidden");
@@ -266,6 +401,7 @@ function openPanel(panelId) {
   if (panelId === "attendance") loadAttendance(currentStudent.id);
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function showDashboard() {
   if (!currentStudent) return;
   document.querySelectorAll(".panel").forEach(panel => panel.classList.remove("active"));
@@ -273,14 +409,18 @@ function showDashboard() {
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
+// LOGIN
 document.getElementById("loginForm").addEventListener("submit", async event => {
   event.preventDefault();
   clearMessage();
+
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
   const button = document.getElementById("loginButton");
+
   button.disabled = true;
   button.textContent = "Signing in...";
+
   try {
     const {data,error} = await supabaseClient.auth.signInWithPassword({email,password});
     if (error) throw error;
@@ -295,9 +435,11 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
 
 async function loadStudentPortal(user) {
   setLoginVisible(false);
+
   try {
     const {data:roleRecord,error:roleError} = await supabaseClient
       .from("user_roles").select("role").eq("user_id",user.id).maybeSingle();
+
     if (roleError) throw roleError;
     if (!roleRecord || roleRecord.role !== "student") {
       throw new Error("This account does not have an authorised student role.");
@@ -307,15 +449,22 @@ async function loadStudentPortal(user) {
       .from("students")
       .select("id, student_code, full_name, grade, section")
       .eq("user_id",user.id).maybeSingle();
+
     if (studentError) throw studentError;
-    if (!studentRecord) throw new Error("No student profile is linked to this account. Please contact the project administrator.");
+    if (!studentRecord) {
+      throw new Error("No student profile is linked to this account. Please contact the project administrator.");
+    }
 
     currentStudent = studentRecord;
+
     document.getElementById("studentName").textContent = studentRecord.full_name || "Student";
     document.getElementById("studentSchool").textContent = "The Green Acres Academy";
-    document.getElementById("studentID").textContent = "STUDENT ID · " + (studentRecord.student_code || "Not assigned");
-    document.getElementById("avatar").textContent = (studentRecord.full_name || "Student")
-      .trim().split(/\s+/).map(part => part[0]).slice(0,2).join("").toUpperCase();
+    document.getElementById("studentID").textContent =
+      "STUDENT ID · " + (studentRecord.student_code || "Not assigned");
+
+    document.getElementById("avatar").textContent =
+      (studentRecord.full_name || "Student").trim().split(/\s+/)
+      .map(part => part[0]).slice(0,2).join("").toUpperCase();
 
     const schoolInfo = document.getElementById("schoolInfo");
     schoolInfo.replaceChildren();
@@ -333,6 +482,7 @@ async function loadStudentPortal(user) {
 
     await loadAttendance(studentRecord.id);
     document.getElementById("dashboard").classList.remove("hidden");
+
   } catch (error) {
     await supabaseClient.auth.signOut();
     currentStudent = null;
@@ -341,57 +491,61 @@ async function loadStudentPortal(user) {
   }
 }
 
+// ATTENDANCE DISPLAY
 function formatDate(dateValue) {
   if (!dateValue) return "Date unavailable";
   const date = new Date(dateValue + (String(dateValue).length === 10 ? "T00:00:00" : ""));
   if (Number.isNaN(date.getTime())) return String(dateValue);
-  return new Intl.DateTimeFormat("en-IN",{day:"2-digit",month:"short",year:"numeric"}).format(date);
+  return new Intl.DateTimeFormat("en-IN",{
+    day:"2-digit",month:"short",year:"numeric"
+  }).format(date);
 }
+
 function normaliseStatus(status) {
-  const value = String(status || "").trim().toLowerCase();
-  if (value === "present") return "present";
-  if (value === "absent") return "absent";
-  if (value === "late" || value === "tardy") return "late";
-  return "other";
+  return String(status || "").trim().toLowerCase() === "present"
+    ? "present" : "other";
 }
+
 function renderAttendance(records) {
   const container = document.getElementById("attendanceContent");
   container.replaceChildren();
 
   const total = records.length;
   const present = records.filter(r => normaliseStatus(r.status) === "present").length;
-  const absent = records.filter(r => normaliseStatus(r.status) === "absent").length;
-  const late = records.filter(r => normaliseStatus(r.status) === "late").length;
-  const percentage = total ? Math.round((present / total) * 100) : 0;
 
   const summary = document.createElement("div");
   summary.className = "summary-grid";
-  const cards = [
+
+  [
     {label:"Total records",number:total,kind:""},
-    {label:"Present",number:present,kind:"present"},
-    {label:"Absent",number:absent,kind:"absent"},
-    {label:"Present rate",number:total ? percentage + "%" : "—",kind:""}
-  ];
-  cards.forEach(card => {
+    {label:"Present",number:present,kind:"present"}
+  ].forEach(card => {
     const item = document.createElement("div");
     item.className = "summary-card " + card.kind;
+
     const number = document.createElement("div");
     number.className = "summary-number";
     number.textContent = card.number;
+
     const label = document.createElement("div");
     label.className = "summary-label";
     label.textContent = card.label;
+
     item.append(number,label);
     summary.appendChild(item);
   });
+
   container.appendChild(summary);
 
   const heading = document.createElement("div");
   heading.className = "attendance-toolbar";
+
   const headingText = document.createElement("strong");
   headingText.textContent = "Attendance history";
+
   const countText = document.createElement("p");
-  countText.textContent = total + (total === 1 ? " record" : " records") + (late ? " · " + late + " late" : "");
+  countText.textContent = total + (total === 1 ? " record" : " records");
+
   heading.append(headingText,countText);
   container.appendChild(heading);
 
@@ -405,44 +559,59 @@ function renderAttendance(records) {
 
   const wrap = document.createElement("div");
   wrap.className = "table-wrap";
+
   const table = document.createElement("table");
   table.className = "attendance-table";
+
   const thead = document.createElement("thead");
   const headerRow = document.createElement("tr");
+
   ["Date","Period","Status"].forEach(label => {
     const th = document.createElement("th");
     th.textContent = label;
     headerRow.appendChild(th);
   });
+
   thead.appendChild(headerRow);
+
   const tbody = document.createElement("tbody");
+
   records.forEach(record => {
     const tr = document.createElement("tr");
+
     const dateCell = document.createElement("td");
     dateCell.textContent = formatDate(record.attendance_date);
+
     const periodCell = document.createElement("td");
     periodCell.textContent = record.period || "—";
+
     const statusCell = document.createElement("td");
     const badge = document.createElement("span");
     const status = normaliseStatus(record.status);
+
     badge.className = "status-badge status-" + status;
     badge.textContent = record.status || "Recorded";
+
     statusCell.appendChild(badge);
     tr.append(dateCell,periodCell,statusCell);
     tbody.appendChild(tr);
   });
+
   table.append(thead,tbody);
   wrap.appendChild(table);
   container.appendChild(wrap);
 }
+
 async function loadAttendance(studentDatabaseId) {
   const container = document.getElementById("attendanceContent");
   container.innerHTML = '<div class="loading-state">Loading attendance records...</div>';
+
   const {data,error} = await supabaseClient
     .from("attendance_records")
     .select("attendance_date, status, period")
     .eq("student_id",studentDatabaseId)
     .order("attendance_date",{ascending:false});
+
   if (error) {
     container.replaceChildren();
     const message = document.createElement("div");
@@ -452,14 +621,18 @@ async function loadAttendance(studentDatabaseId) {
     console.error("Attendance error:",error.message);
     return;
   }
+
   attendanceCache = data || [];
   renderAttendance(attendanceCache);
 }
+
 async function refreshAttendance() {
   if (!currentStudent) return;
+
   const button = document.getElementById("refreshAttendance");
   button.disabled = true;
   button.textContent = "Refreshing...";
+
   try {
     await loadAttendance(currentStudent.id);
   } finally {
@@ -467,30 +640,44 @@ async function refreshAttendance() {
     button.textContent = "↻ Refresh";
   }
 }
+
+// SIGN OUT
 async function signOut() {
   const {error} = await supabaseClient.auth.signOut();
+
   if (error) {
     alert("Unable to sign out. Please try again.");
     return;
   }
+
   currentStudent = null;
   attendanceCache = [];
   setLoginVisible(true);
   document.getElementById("loginForm").reset();
   clearMessage();
 }
+
+// INITIALISE
 async function initialisePortal() {
   try {
     const {data,error} = await supabaseClient.auth.getSession();
     if (error) throw error;
+
     if (data.session) await loadStudentPortal(data.session.user);
     else setLoginVisible(true);
+
   } catch (error) {
     setLoginVisible(true);
     showMessage(error.message || "Unable to initialise the portal.");
   }
 }
-initialisePortal();
+
+// A card link takes priority over the normal login screen.
+if (nfcToken) {
+  registerNfcAttendance(nfcToken);
+} else {
+  initialisePortal();
+}
 </script>
 </body>
 </html>

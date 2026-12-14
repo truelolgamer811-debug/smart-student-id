@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -238,13 +237,16 @@ footer{text-align:center;color:#8a97a8;font-size:11px;padding:35px 15px}
 // SUPABASE CONFIGURATION
 const SUPABASE_URL = "https://efyaraixelqgczwtmxze.supabase.co";
 
-// Replace the placeholder with your project's actual publishable key.
+// ============================================================
+// 🔴 PASTE YOUR SUPABASE PUBLISHABLE KEY ON THIS ONE LINE ONLY
+// Replace the text inside the quotes. Do NOT paste it anywhere else.
+// ============================================================
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_aD4yK7kbwSmWlFOHlAlu0w_5N9cQ0xH";
 
 // Check that the key has been entered.
 if (
   !SUPABASE_PUBLISHABLE_KEY ||
-  SUPABASE_PUBLISHABLE_KEY === "sb_publishable_aD4yK7kbwSmWlFOHlAlu0w_5N9cQ0xH"
+  SUPABASE_PUBLISHABLE_KEY === "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"
 ) {
   document.getElementById("loginMessage").textContent =
     "Setup needed: add your Supabase publishable key in the configuration section.";
